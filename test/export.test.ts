@@ -5,7 +5,7 @@ import { mkdtemp, rm, symlink, copyFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import { test } from 'node:test';
-import { promisify } from 'node:util';
+import { promisify, stripVTControlCharacters } from 'node:util';
 import { recorderServer } from '../src/server.ts';
 
 test('standalone example runs from a clean directory and fails only at the stale-text assertion', { timeout: 30_000 }, async () => {
@@ -31,7 +31,10 @@ test('standalone example runs from a clean directory and fails only at the stale
       assert.equal(report.stats.unexpected, fixed ? 0 : 1);
       if (!fixed) {
         const failure = report.suites[0].specs[0].tests[0].results[0].error;
-        assert.match(failure.snippet, /expect\(\(await assertion\.innerText\(\)\)\.trim\(\)\)\.toBe/);
+        assert.match(stripVTControlCharacters(failure.snippet), /expect\(\(await assertion\.innerText\(\)\)\.trim\(\)\)\.toBe/);
+        const message = stripVTControlCharacters(failure.message);
+        assert.match(message, /Expected:\s+"Run B"/);
+        assert.match(message, /Received:\s+"Run A"/);
       }
     }
   } finally {
