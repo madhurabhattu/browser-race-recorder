@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browser Race Recorder</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header>
+  <a href="https://github.com/madhurabhattu/browser-race-recorder">Source on GitHub ↗</a>
+  <h1>Browser Race Recorder</h1>
+  <p>A late refresh can replace the run you just selected. Replay the same two responses in either order to see the bug and the fix.</p>
+</header>
+<section aria-labelledby="demo">
+  <h2 id="demo">Replay the dashboard</h2>
+  <fieldset><legend>Response order</legend>
+    <label><input type="radio" name="order" value="AB" checked> A then B</label>
+    <label><input type="radio" name="order" value="BA"> B then A</label>
+  </fieldset>
+  <button id="replay">Replay both versions</button>
+  <div class="results">
+    <article><h3>Buggy dashboard</h3><output id="buggy">Run A</output><p id="buggy-result"></p></article>
+    <article><h3>Fixed dashboard</h3><output id="fixed">Run A</output><p id="fixed-result"></p></article>
+  </div>
+  <ol id="timeline" aria-label="Replay timeline"></ol>
+  <p id="status" role="status">Expected final selection: Run B.</p>
+</section>
+<footer>This walkthrough uses sample data. The GitHub repository contains the local recorder and its generated Playwright test.</footer>
+</main>
+<script src="demo.js"></script>
+</html>

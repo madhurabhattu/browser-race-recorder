@@ -1,0 +1,21 @@
+<!doctype html>
+<title>Run dashboard proof</title>
+<button data-testid="refresh">Refresh A</button>
+<button data-testid="switch">Select B</button>
+<output data-testid="detail">Run A</output>
+<script>
+  const fixed = new URL(location.href).searchParams.has('fixed');
+  let selected = 'A';
+  const detail = document.querySelector('output');
+  async function load(run) {
+    const path = '/api/runs/' + run;
+    const data = await (await fetch(path)).json();
+    if (!fixed || selected === run) detail.textContent = data.detail;
+    document.dispatchEvent(new CustomEvent('race:handled', { detail: { path } }));
+  }
+  document.querySelector('[data-testid=refresh]').onclick = () => load('A');
+  document.querySelector('[data-testid=switch]').onclick = () => {
+    selected = 'B';
+    load('B');
+  };
+</script>

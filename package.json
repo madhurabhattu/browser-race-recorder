@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "@playwright/test": "1.60.0",
+    "@types/node": "24.13.2",
+    "playwright": "1.60.0",
+    "typescript": "6.0.3"
+  },
+  "name": "browser-race-recorder",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/cli.ts",
+    "typecheck": "tsc",
+    "test": "node --test test/*.test.ts"
+  }
+}
